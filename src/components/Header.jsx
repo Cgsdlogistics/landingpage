@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Globe2, Phone, Users, MessageSquare } from 'lucide-react';
+import { Menu, X, Globe2, Phone, Users, MessageSquare, LogIn } from 'lucide-react';
 import logoImage from '../assets/images/logo.png';
 
 const Header = () => {
@@ -22,6 +22,9 @@ const Header = () => {
     { name: 'About Us', href: '#about', icon: <Users className="w-4 h-4" /> },
     { name: 'Contact', href: '#contact', icon: <MessageSquare className="w-4 h-4" /> },
   ];
+
+  // Interpreter portal login (same as the DBD I&T website's LOGIN button)
+  const PORTAL_URL = 'https://app.cgsdlogistics.com/';
 
   // Nous gardons le header toujours noir, mais ajoutons shadow-md lorsqu'on scrolle
   const headerClass = `fixed w-full top-0 z-50 transition-all duration-300 bg-black/80 backdrop-blur-sm ${
@@ -55,6 +58,13 @@ const Header = () => {
                 <span>{link.name}</span>
               </a>
             ))}
+            <a
+              href={PORTAL_URL}
+              className="flex items-center space-x-2 px-4 py-2 rounded-full border border-white/40 text-white text-sm font-medium tracking-wider hover:bg-white hover:text-black transition-colors"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>LOGIN</span>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -85,6 +95,14 @@ const Header = () => {
                   <span>{link.name}</span>
                 </a>
               ))}
+              <a
+                href={PORTAL_URL}
+                className="flex items-center justify-center space-x-2 mt-2 py-2 rounded-full border border-white/40 text-white font-medium tracking-wider hover:bg-white hover:text-black"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LogIn className="w-4 h-4" />
+                <span>LOGIN</span>
+              </a>
             </div>
           </div>
         )}
